@@ -1,0 +1,17 @@
+# Copyright (c) 2024 Nordic Semiconductor ASA
+# SPDX-License-Identifier: Apache-2.0
+
+# DTQSYS Pro Micro stack: ICM-45686 on SPI3, QMC6309 on the IMU's
+# auxiliary I2C-master bus.
+
+identifier: promicro_uf2/nrf52840/dtqsys
+name: promicro_uf2_dtqsys
+vendor: nordic
+type: mcu
+arch: arm
+ram: 256
+flash: 1024
+toolchain:
+  - zephyr
+  - gnuarmemb
+  - xtools
