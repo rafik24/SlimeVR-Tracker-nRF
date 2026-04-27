@@ -1,0 +1,19 @@
+// Copyright (c) 2024 Nordic Semiconductor ASA
+// SPDX-License-Identifier: Apache-2.0
+
+// Variant of promicro_uf2_stackedi2c targeted at third-party clones of
+// the SlimeVR stacked board where the IMU INT line is NOT physically
+// routed to the MCU. Without this override the recent FIFO-threshold
+// interrupt path enters a 10 ms polling timeout loop on every read and
+// floods the log with `Sensor interrupt timeout` /
+// `Expected N timesteps, got M` errors. Dropping int0-gpios lets the
+// IMU driver fall back to pure polling, which works on this hardware.
+
+/dts-v1/;
+#include "promicro_uf2_stackedi2c.dts"
+
+/ {
+	zephyr,user {
+		/delete-property/ int0-gpios;
+	};
+};

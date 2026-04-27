@@ -16,5 +16,6 @@ board:
       - name: 'smspi'
       - name: 'chrysalis'
       - name: 'stackedi2c'
+      - name: 'stackedi2c_clone'
       - name: 'stackedspi'
       - name: 'dtqsys'
